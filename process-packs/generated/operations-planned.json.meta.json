@@ -1,0 +1,16 @@
+{
+  "artifactSha256": "sha256:c1688b05ac0ce9d5a48bcd5539c4bc8256183a606b363e9d6d5e01841eb871a8",
+  "entryCount": 5,
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "DODSL_PLANNED_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:f5e6ec907ed791aea8c47b5caeeaa89e3077b981b5d89988ae19a23deb3a665a",
+  "source": "process-packs/dodsl.registry.policy",
+  "specSha256": "sha256:9452bbfbc52ec37797a01246756c41d2f955e1d5f0dcbd8c798ba21a0f321d92",
+  "target": "process-packs/generated/operations-planned.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "dodsl-process-registry/planned/v1"
+}

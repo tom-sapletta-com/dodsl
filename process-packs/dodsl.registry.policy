@@ -1,0 +1,64 @@
+DOCUMENT DODSL_PROCESS_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 compilation partitioning dodsl operations by maturity status"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE DODSL_OPS
+  KIND = "poa-process"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "operations"
+  ROOTS = ["process-packs/registry.v1.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION DODSL_IMPLEMENTED_V1
+  SCHEMA = "wellmanifest.poa/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "process-packs/generated/operations-implemented.json"
+  ALSO_EMIT = ["toon@1"]
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["id"]
+END
+
+PROJECTION DODSL_GATED_V1
+  SCHEMA = "wellmanifest.poa/gated-registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "process-packs/generated/operations-gated.json"
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["id"]
+END
+
+PROJECTION DODSL_PLANNED_V1
+  SCHEMA = "dodsl-process-registry/planned/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "process-packs/generated/operations-planned.json"
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["id"]
+END
+
+RULE DODSL-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+DO RECORD REASON = "SECRET_OR_SYMLINK_FORBIDDEN"
+
+RULE DODSL-IMPL-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.STATUS = "implemented"
+DO INCLUDE TARGET = DODSL_IMPLEMENTED_V1 TAG = "lifecycle:implemented"
+
+RULE DODSL-GATE-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.STATUS = "external-authority-required"
+FORBID INCLUDE TARGET = DODSL_IMPLEMENTED_V1
+DO INCLUDE TARGET = DODSL_GATED_V1 TAG = "lifecycle:gated"
+
+RULE DODSL-PLAN-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.STATUS STARTS_WITH "planned-"
+FORBID INCLUDE TARGET = DODSL_IMPLEMENTED_V1
+DO INCLUDE TARGET = DODSL_PLANNED_V1 TAG = "lifecycle:planned"
+
+ASSERT UNIQUE(DODSL_IMPLEMENTED_V1, "id")
+ASSERT UNIQUE(DODSL_GATED_V1, "id")
+ASSERT UNIQUE(DODSL_PLANNED_V1, "id")
+ASSERT ALL_HAVE(DODSL_IMPLEMENTED_V1, ["source_id", "content_sha256", "id", "uri"])
