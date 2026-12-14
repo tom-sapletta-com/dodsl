@@ -1,0 +1,9 @@
+# wellmanifest.registry/toon@1 projection=DODSL_IMPLEMENTED_V1 schema=wellmanifest.poa/registry/v1
+entries[7]{id,uri,source_kind,effects}:
+  artifact.intent.stage,dodsl://project/artifact/intent/stage,poa-process,read
+  knowledge.dsl.compile,dodsl://project/knowledge/dsl/compile,poa-process,read
+  knowledge.markdown.convert,dodsl://project/knowledge/markdown/convert,poa-process,read
+  source.file.import,dodsl://project/source/file/import,poa-process,read
+  source.git.clone,dodsl://project/source/git/clone,poa-process,read
+  source.web.snapshot,dodsl://project/source/web/snapshot,poa-process,read
+  ssot.candidate.reconcile,dodsl://project/ssot/revision/reconcile,poa-process,read

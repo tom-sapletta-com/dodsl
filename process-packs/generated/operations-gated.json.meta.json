@@ -1,0 +1,16 @@
+{
+  "artifactSha256": "sha256:a9543464808aeaf50d383ec474ff4842cc52e90f75e286b6d9ee416faac38f0b",
+  "entryCount": 1,
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "DODSL_GATED_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:aed7e357a9276d0c783ea7c83f3c0aa427a7517907dbd1d470b7b3d291a93e82",
+  "source": "process-packs/dodsl.registry.policy",
+  "specSha256": "sha256:9452bbfbc52ec37797a01246756c41d2f955e1d5f0dcbd8c798ba21a0f321d92",
+  "target": "process-packs/generated/operations-gated.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.poa/gated-registry/v1"
+}

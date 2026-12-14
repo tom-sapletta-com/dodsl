@@ -1,0 +1,84 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:71cf0d411eff5ba7c50647632a7ce1ccfa8085b1aa3e0845e1bcf69320d86f03",
+      "effects": [
+        "read"
+      ],
+      "id": "artifact.cad.build",
+      "source_id": "DODSL_OPS",
+      "source_kind": "poa-process",
+      "source_path": "process-packs/registry.v1.json",
+      "tags": [
+        "lifecycle:planned"
+      ],
+      "uri": "dodsl://project/artifact/cad/build"
+    },
+    {
+      "content_sha256": "sha256:71cf0d411eff5ba7c50647632a7ce1ccfa8085b1aa3e0845e1bcf69320d86f03",
+      "effects": [
+        "read"
+      ],
+      "id": "artifact.pcb.build",
+      "source_id": "DODSL_OPS",
+      "source_kind": "poa-process",
+      "source_path": "process-packs/registry.v1.json",
+      "tags": [
+        "lifecycle:planned"
+      ],
+      "uri": "dodsl://project/artifact/pcb/build"
+    },
+    {
+      "content_sha256": "sha256:71cf0d411eff5ba7c50647632a7ce1ccfa8085b1aa3e0845e1bcf69320d86f03",
+      "effects": [
+        "read"
+      ],
+      "id": "artifact.print.export",
+      "source_id": "DODSL_OPS",
+      "source_kind": "poa-process",
+      "source_path": "process-packs/registry.v1.json",
+      "tags": [
+        "lifecycle:planned"
+      ],
+      "uri": "dodsl://project/artifact/print/export"
+    },
+    {
+      "content_sha256": "sha256:71cf0d411eff5ba7c50647632a7ce1ccfa8085b1aa3e0845e1bcf69320d86f03",
+      "effects": [
+        "read"
+      ],
+      "id": "artifact.scene.build",
+      "source_id": "DODSL_OPS",
+      "source_kind": "poa-process",
+      "source_path": "process-packs/registry.v1.json",
+      "tags": [
+        "lifecycle:planned"
+      ],
+      "uri": "dodsl://project/artifact/scene/build"
+    },
+    {
+      "content_sha256": "sha256:71cf0d411eff5ba7c50647632a7ce1ccfa8085b1aa3e0845e1bcf69320d86f03",
+      "effects": [
+        "read"
+      ],
+      "id": "research.component.run",
+      "source_id": "DODSL_OPS",
+      "source_kind": "poa-process",
+      "source_path": "process-packs/registry.v1.json",
+      "tags": [
+        "lifecycle:planned"
+      ],
+      "uri": "dodsl://project/research/component/run"
+    }
+  ],
+  "entry_count": 5,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "DODSL_PLANNED_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "process-packs/dodsl.registry.policy",
+  "spec_sha256": "sha256:9452bbfbc52ec37797a01246756c41d2f955e1d5f0dcbd8c798ba21a0f321d92",
+  "target_schema": "dodsl-process-registry/planned/v1",
+  "ttl": null
+}
